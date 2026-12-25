@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9dddc"/><stop offset="1" stop-color="#777f80"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#626b6d"/><stop offset=".22" stop-color="#eef0ed"/><stop offset=".48" stop-color="#8e9898"/><stop offset=".72" stop-color="#f5f5f1"/><stop offset="1" stop-color="#596264"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#343b3d"/><stop offset="1" stop-color="#171c1e"/></linearGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<path d="M0 565 360 270 720 565 1000 330 1200 485V800H0Z" fill="#a9b0ae" opacity=".48"/>
+<rect x="80" y="90" width="1040" height="620" rx="8" fill="#c7cdca" opacity=".42"/>
+<g stroke="url(#steel)" stroke-width="18" fill="none">
+ <path d="M180 620V220H1020V620"/>
+ <path d="M180 310H1020M180 420H1020M180 530H1020"/>
+ <path d="M300 220V620M440 220V620M580 220V620M720 220V620M860 220V620"/>
+</g>
+<path d="M120 650H1080" stroke="#333b3c" stroke-width="18" stroke-linecap="round"/>
+<rect x="0" y="680" width="1200" height="120" fill="url(#dark)" opacity=".22"/>
+<g fill="#fff" opacity=".72"><circle cx="1020" cy="150" r="58"/><path d="M0 0H1200V800H0Z" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/></g>
+<text x="62" y="748" font-family="Arial,sans-serif" font-size="18" letter-spacing="5" fill="#30383a" opacity=".75">PROJECT INTERIOR · CONCEPT IMAGE</text></svg>

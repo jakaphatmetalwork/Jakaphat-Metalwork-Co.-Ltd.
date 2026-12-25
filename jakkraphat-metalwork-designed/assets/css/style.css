@@ -1,0 +1,248 @@
+
+/* =========================================================
+   JAKAPHAT METALWORK — DESIGN SYSTEM
+   แก้สีหลัก ขนาดตัวอักษร และระยะห่างของทุกหน้าได้จากไฟล์นี้
+   ========================================================= */
+
+/* =========================================================
+   01. DESIGN SYSTEM — ตัวแปรสี ขนาด และค่าหลักของเว็บไซต์
+   ========================================================= */
+:root{
+  --ink:#1b1e20;           /* สี Charcoal สำหรับหัวข้อและพื้นหลังเข้ม */
+  --ink-2:#303638;         /* สีเข้มรองสำหรับการ์ดและ footer */
+  --silver:#a9afaf;        /* สีเงินสำหรับเส้นและรายละเอียด */
+  --mist:#f3f4f2;          /* สีเทาอ่อนสำหรับสลับ section */
+  --paper:#fff;            /* สีพื้นหลัก */
+  --bronze:#548bc1;        /* สีทองแดงสำหรับปุ่มและจุดเน้น */
+  --bronze-dark:#39579c;   /* สีทองแดงเข้มสำหรับ hover */
+  --text:#343b3d;          /* สีข้อความหลัก */
+  --muted:#737c7e;         /* สีข้อความรอง */
+  --line:#e3e6e4;          /* สีเส้นแบ่ง */
+  --radius:16px;           /* ความโค้งมาตรฐานของการ์ด */
+  --shadow:0 18px 55px rgba(27,30,32,.10); /* เงาการ์ด */
+  --container:1180px;      /* ความกว้างเนื้อหาสูงสุด */
+}
+
+
+/* =========================================================
+   02. GLOBAL STYLES — รูปแบบพื้นฐานที่ใช้ร่วมกันทุกหน้า
+   ========================================================= */
+*{box-sizing:border-box} /* คุมขนาด element ให้รวม padding และ border */
+html{scroll-behavior:smooth} /* เลื่อนหน้าเว็บแบบนุ่มนวล */
+body{margin:0;background:var(--paper);color:var(--text);font-family:Arial,"Noto Sans Thai",sans-serif;line-height:1.7} /* รูปแบบพื้นฐานทั้งเว็บ */
+img{display:block;max-width:100%;height:auto} /* ป้องกันรูปภาพล้นกรอบ */
+a{color:inherit;text-decoration:none} /* ลิงก์ไม่แสดงขีดเส้นใต้ */
+button,input,textarea,select{font:inherit} /* ใช้ฟอนต์เดียวกับหน้าเว็บ */
+.container{width:min(var(--container),calc(100% - 48px));margin-inline:auto} /* จัดเนื้อหาให้อยู่กึ่งกลาง */
+.section{padding:92px 0} /* ระยะห่างบนล่างของแต่ละ section */
+.section-soft{background:var(--mist)} /* พื้นหลังเทาอ่อนสลับ section */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--bronze-dark);font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase} /* ป้ายหัวข้อเล็ก */
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--bronze)} /* เส้นตกแต่งข้าง eyebrow */
+h1,h2,h3,p{margin-top:0} /* รีเซ็ตระยะหัวข้อและย่อหน้า */
+h1,h2,h3{color:var(--ink);line-height:1.15} /* หัวข้อใช้สีเข้มและระยะบรรทัดแน่น */
+h1{font-size:clamp(2.6rem,6vw,5.4rem);letter-spacing:-.055em;margin-bottom:22px} /* ขนาดหัวข้อ Hero ปรับตามหน้าจอ */
+h2{font-size:clamp(2rem,4vw,3.35rem);letter-spacing:-.04em;margin:12px 0 18px} /* ขนาดหัวข้อ section */
+h3{font-size:1.25rem;margin-bottom:10px} /* ขนาดหัวข้อการ์ด */
+.lead{font-size:1.1rem;color:var(--muted);max-width:650px} /* คำอธิบายรอง */
+
+/* =========================================================
+   03. BUTTONS & TEXT LINKS — ปุ่มและลิงก์ข้อความ
+   ========================================================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 23px;border:1px solid transparent;border-radius:4px;font-weight:800;letter-spacing:.02em;transition:.25s;cursor:pointer} /* ปุ่มมาตรฐาน */
+.btn-primary{background:var(--bronze);color:#171b1c} /* ปุ่มหลัก */
+.btn-primary:hover{background:var(--bronze-dark);color:#fff;transform:translateY(-2px)} /* เอฟเฟกต์ hover ปุ่มหลัก */
+.btn-outline{border-color:rgba(255,255,255,.55);color:#fff} /* ปุ่มเส้นขอบบนพื้นเข้ม */
+.btn-outline:hover{background:#fff;color:var(--ink)} /* hover ปุ่มเส้นขอบ */
+.text-link{display:inline-flex;align-items:center;gap:10px;color:var(--bronze-dark);font-weight:800} /* ลิงก์ข้อความ */
+.text-link:after{content:"→";font-size:1.2rem;transition:transform .2s} /* ลูกศรท้ายลิงก์ */
+.text-link:hover:after{transform:translateX(5px)} /* ขยับลูกศรเมื่อชี้ */
+
+/* =========================================================
+   04. HEADER & NAVIGATION — ส่วนหัว โลโก้ และเมนู
+   ========================================================= */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.2)} /* แถบเมนูติดด้านบน */
+.header-inner{height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px} /* จัดวางโลโก้และเมนู */
+.brand img{width:220px;height:auto} /* ขนาดโลโก้ */
+.nav{display:flex;align-items:center;gap:27px} /* เรียงเมนูแนวนอน */
+.nav a{font-size:.88rem;font-weight:700;color:#42494b;position:relative} /* รูปแบบลิงก์เมนู */
+.nav a:hover,.nav a.active{color:var(--bronze-dark)} /* สีเมนูที่ชี้หรือ active */
+.nav-cta{padding:11px 17px;background:var(--ink);color:#fff!important;border-radius:3px} /* ปุ่มติดต่อบนเมนู */
+.menu-toggle{display:none;background:none;border:0;font-size:1.8rem;color:var(--ink);cursor:pointer} /* ปุ่มเมนูมือถือ */
+
+/* =========================================================
+   05. HERO SECTIONS — ส่วนเปิดหน้าแรกและหัวข้อหน้าภายใน
+   ========================================================= */
+.hero{position:relative;min-height:660px;display:flex;align-items:center;overflow:hidden;background:#252b2d;color:#fff} /* พื้นที่ Hero */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,22,24,.88),rgba(17,22,24,.56) 48%,rgba(17,22,24,.10));z-index:1;pointer-events:none;} /* ภาพพื้นหลัง Hero และ overlay */
+.hero-content{position:relative;z-index:2;padding:100px 0;max-width:760px;} /* จำกัดความกว้างข้อความ Hero */
+.hero h1{color:#fff} /* หัวข้อ Hero สีขาว */
+.hero .lead{color:rgba(255,255,255,.8);max-width:590px} /* คำอธิบาย Hero */
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px} /* จัดปุ่ม Hero */
+.hero-note{margin-top:42px;color:rgba(255,255,255,.7);font-size:.78rem;letter-spacing:.18em} /* ข้อความเล็กใต้ปุ่ม */
+.page-hero{padding:100px 0 92px;background:linear-gradient(115deg,#1b1e20,#394244);color:#fff} /* Hero ย่อยของหน้าภายใน */
+.page-hero h1{color:#fff;font-size:clamp(2.5rem,5vw,4.5rem);max-width:850px} /* หัวข้อหน้า */
+.page-hero p{color:rgba(255,255,255,.72);max-width:650px;font-size:1.08rem} /* คำอธิบายหน้า */
+.page-hero .eyebrow{color:#e0b88e} /* eyebrow บนพื้นเข้ม */
+
+/* =========================================================
+   06. TRUST / COMPANY HIGHLIGHTS — ตัวเลขและจุดเด่นบริษัท
+   ========================================================= */
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff;overflow:hidden} /* กล่องตัวเลขความน่าเชื่อถือ */
+.trust-item{position:relative;padding:35px 30px;border-right:1px solid var(--line);overflow:hidden;background:#fff} /* กล่องแต่ละช่อง */
+.trust-item:last-child{border:0} /* เอาเส้นช่องสุดท้ายออก */
+.trust-item strong{display:block;color:var(--ink);font-size:2rem;line-height:1.2;margin-bottom:9px} /* ตัวเลขและหัวข้อ */
+.trust-item span{display:block;color:var(--muted);font-size:.9rem} /* คำอธิบาย */
+
+/* =========================================================
+   06.1 TRUST SCROLL ANIMATION — Animation ตอนเลื่อนหน้าจอ
+   ========================================================= */
+.reveal-stagger .trust-item{opacity:0;transform:translateY(45px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)} /* ซ่อนกล่องและกำหนดตำแหน่งเริ่มต้น */
+.reveal-stagger.is-visible .trust-item{opacity:1;transform:translateY(0)} /* แสดงกล่องเมื่อเลื่อนมาถึง */
+.reveal-stagger.is-visible .trust-item:nth-child(1){transition-delay:.1s} /* Animation ช่องที่ 1 */
+.reveal-stagger.is-visible .trust-item:nth-child(2){transition-delay:.25s} /* Animation ช่องที่ 2 */
+.reveal-stagger.is-visible .trust-item:nth-child(3){transition-delay:.4s} /* Animation ช่องที่ 3 */
+.reveal-stagger.is-visible .trust-item:nth-child(4){transition-delay:.55s} /* Animation ช่องที่ 4 */
+
+/* =========================================================
+   07. SECTION HEADINGS — การจัดวางหัวข้อแต่ละส่วน
+   ========================================================= */
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px} /* หัวข้อ section และลิงก์ */
+.section-head>div{max-width:700px} /* จำกัดความกว้างข้อความหัวข้อ */
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px} /* ตารางบริการ 3 คอลัมน์ */
+.service-card{background:#fff;border:1px solid var(--line);overflow:hidden;transition:.3s} /* การ์ดบริการ */
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)} /* ยกการ์ดเมื่อชี้ */
+/* ทำให้การ์ดบริการทั้งหมดคลิกได้ */
+a.service-card{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+}
+.card-image{aspect-ratio:4/3;overflow:hidden;background:#dce0de} /* กรอบภาพมาตรฐาน 4:3 */
+.card-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s} /* รูปภาพเต็มกรอบแบบไม่ยืด */
+.service-card:hover img,.project-card:hover img{transform:scale(1.045)} /* ซูมภาพเมื่อ hover */
+.card-body{padding:24px} /* ระยะห่างเนื้อหาการ์ด */
+.card-body p{color:var(--muted);font-size:.94rem;margin-bottom:18px} /* คำอธิบายการ์ด */
+
+/* =========================================================
+   09. PORTFOLIO / PROJECTS — การ์ดผลงานและตัวกรอง
+   ========================================================= */
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px} /* ตารางผลงาน */
+.project-card{position:relative;overflow:hidden;background:#dce0de} /* การ์ดผลงาน */
+.project-card .card-image{aspect-ratio:5/4} /* สัดส่วนภาพผลงาน */
+.project-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s} /* จัดภาพผลงาน */
+.project-info{padding:18px 2px} /* ข้อมูลใต้ภาพ */
+.project-info span{color:var(--bronze-dark);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase} /* หมวดผลงาน */
+.project-info h3{margin:7px 0 0} /* ชื่อผลงาน */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px} /* ปุ่มกรองผลงาน */
+.filter-btn{border:1px solid var(--line);background:#fff;padding:10px 17px;border-radius:3px;color:var(--text);cursor:pointer;font-weight:700} /* ปุ่ม filter */
+.filter-btn.active,.filter-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)} /* filter ที่เลือก */
+
+/* =========================================================
+   10. ABOUT / SPLIT CONTENT — ภาพคู่ข้อความและจุดเด่น
+   ========================================================= */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center} /* layout ภาพคู่ข้อความ */
+.split-image{position:relative} /* กรอบภาพ About */
+.split-image img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:2px} /* ภาพ About */
+.experience-stamp{position:absolute;right:-22px;bottom:28px;background:var(--bronze);color:var(--ink);padding:22px 25px;font-weight:900;box-shadow:var(--shadow)} /* ป้ายประสบการณ์บนภาพ */
+.check-list{list-style:none;padding:0;margin:25px 0} /* รายการจุดเด่น */
+.check-list li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)} /* แต่ละข้อจุดเด่น */
+.check-list li:before{content:"✓";position:absolute;left:0;color:var(--bronze-dark);font-weight:900} /* เครื่องหมายถูก */
+
+/* =========================================================
+   11. CTA BAND — แถบเชิญชวนให้ติดต่อ
+   ========================================================= */
+.cta-band{background:var(--ink);color:#fff;padding:64px 0} /* แถบกระตุ้นให้ติดต่อ */
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px} /* จัดข้อความและปุ่ม CTA */
+.cta-band h2{color:#fff;margin:8px 0} /* หัวข้อ CTA */
+.cta-band p{color:rgba(255,255,255,.68);margin:0} /* คำอธิบาย CTA */
+
+/* =========================================================
+   12. ARTICLES — การ์ดและส่วนแสดงบทความ
+   ========================================================= */
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px} /* ตารางบทความ */
+.article-card{border:1px solid var(--line);background:#fff} /* การ์ดบทความ */
+.article-card .card-image{aspect-ratio:16/10} /* สัดส่วนภาพบทความ */
+.article-card .card-body{padding:22px} /* ระยะห่างบทความ */
+.article-meta{font-size:.78rem;color:var(--bronze-dark);font-weight:800;letter-spacing:.08em} /* หมวดบทความและวันที่ */
+
+/* =========================================================
+   13. CONTACT — ข้อมูลติดต่อและแบบฟอร์ม
+   ========================================================= */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:start} /* แบ่งข้อมูลติดต่อและฟอร์ม */
+.contact-panel{background:var(--mist);padding:30px} /* กล่องข้อมูลติดต่อ */
+.contact-line{padding:16px 0;border-bottom:1px solid #dfe3e0} /* แต่ละช่องทางติดต่อ */
+.contact-line:last-child{border:0} /* เอาเส้นรายการสุดท้ายออก */
+.contact-line small{display:block;color:var(--muted);font-weight:700} /* ชื่อประเภทข้อมูล */
+.contact-form{padding:34px;border:1px solid var(--line);box-shadow:var(--shadow)} /* กล่องฟอร์ม */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px} /* แถวฟอร์มสองช่อง */
+.field{margin-bottom:18px} /* ระยะห่างช่องกรอก */
+.field label{display:block;font-size:.88rem;font-weight:800;margin-bottom:7px;color:var(--ink)} /* ป้ายกำกับช่อง */
+.field input,.field textarea,.field select{width:100%;border:1px solid #d9dedb;background:#fff;padding:13px 14px;outline:none;border-radius:2px} /* ช่องกรอกข้อมูล */
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--bronze)} /* ขอบช่องเมื่อเลือก */
+.field textarea{min-height:125px;resize:vertical} /* กล่องข้อความ */
+
+/* =========================================================
+   14. FOOTER — ส่วนท้ายเว็บไซต์
+   ========================================================= */
+.site-footer{background:#15191b;color:#fff;padding:60px 0 22px} /* Footer พื้นเข้ม */
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px;padding-bottom:42px} /* คอลัมน์ Footer */
+.footer-logo{width:220px;margin-bottom:20px} /* โลโก้ Footer */
+.site-footer p,.site-footer a{color:rgba(255,255,255,.65);font-size:.9rem} /* ข้อความ Footer */
+.site-footer h3{color:#fff;font-size:1rem} /* หัวข้อ Footer */
+.footer-links{display:grid;gap:10px} /* ลิงก์ Footer เรียงลง */
+.footer-bottom{border-top:1px solid rgba(255,255,255,.13);padding-top:20px;color:rgba(255,255,255,.48);font-size:.8rem;display:flex;justify-content:space-between;gap:20px} /* แถบลิขสิทธิ์ */
+
+/* =========================================================
+   15. FLOATING CONTACT & NOTES — ปุ่มติดต่อค้างจอและหมายเหตุ
+   ========================================================= */
+.floating-contact{position:fixed;right:22px;bottom:22px;z-index:45;display:grid;gap:10px} /* ปุ่มติดต่อค้างมุมจอ */
+.float-btn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--bronze);color:var(--ink);font-weight:900;box-shadow:0 8px 25px #0002} /* ปุ่มติดต่อวงกลม */
+.float-btn.call{background:var(--ink);color:#fff} /* ปุ่มโทรศัพท์ */
+.empty-note{padding:24px;background:#fff8ef;border-left:3px solid var(--bronze);color:#6e5a47} /* หมายเหตุภาพตัวอย่าง */
+
+
+/* =========================================================
+   16. RESPONSIVE — การปรับหน้าจอ Tablet และ Mobile
+   ========================================================= */
+
+/* TABLET */
+@media(max-width:980px){
+ .nav{gap:16px}.nav a{font-size:.82rem}.brand img{width:185px}
+ .service-grid,.project-grid,.article-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+ .split{gap:40px}
+}
+
+/* MOBILE */
+@media(max-width:720px){
+ .container{width:min(100% - 34px,var(--container))}.section{padding:66px 0}
+ .header-inner{height:72px}.brand img{width:180px}
+ .menu-toggle{display:block}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 24px 25px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);align-items:stretch;flex-direction:column;gap:0}
+ .nav.open{display:flex}.nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}.nav .nav-cta{padding:12px 15px;margin-top:12px;text-align:center}
+ .hero{min-height:610px}.hero-content{padding:80px 0}
+ .section-head,.cta-inner{align-items:flex-start;flex-direction:column}
+
+ /* TRUST GRID */
+ .trust-grid{grid-template-columns:repeat(2,1fr)}
+ .trust-item:nth-child(2){border-right:0}
+ .trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+
+ .split,.contact-grid{grid-template-columns:1fr;gap:34px}.experience-stamp{right:10px}
+ .service-grid,.project-grid,.article-grid{grid-template-columns:1fr}
+ .page-hero{padding:76px 0 68px}.contact-form{padding:24px}.form-row{grid-template-columns:1fr}
+ .footer-bottom{flex-direction:column}.floating-contact{right:14px;bottom:14px}
+}
+
+/* SMALL MOBILE */
+@media(max-width:420px){
+ .trust-item{padding:22px 16px}.trust-item strong{font-size:1.6rem}
+ .footer-grid{grid-template-columns:1fr}
+ .hero-actions .btn{width:100%}
+}
+
+/* REDUCED MOTION — รองรับผู้ที่ปิด Animation */
+@media(prefers-reduced-motion:reduce){
+ .reveal-stagger .trust-item{opacity:1;transform:none;transition:none}
+}
